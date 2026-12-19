@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menemen · Grafik</title>
+<style>
+:root{color-scheme:light;--ink:#19343a;--muted:#4c6669;--paper:#fbf8f3;--rule:#ddded3;--teal:#226471;--clay:#a44632;--green:#3b7161;--gold:#936317;--violet:#614969}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font:clamp(13px,2.9vw,16px)/1.36 system-ui,sans-serif}
+main{background:var(--paper);min-width:0;padding:clamp(12px,2.1vw,20px) clamp(12px,3vw,24px);max-width:920px;margin:auto;border:1px solid var(--rule);border-radius:8px;--replay:1}
+header{margin:0 0 .63rem}h1{font-size:clamp(17px,4vw,25px);line-height:1.17;letter-spacing:-.023em;margin:0}
+p{margin:.38rem 0 0;color:var(--muted)}.note{font-size:.84em;border-top:1px solid var(--rule);margin-top:.65rem;padding-top:.55rem}
+ul{list-style:none;padding:0;margin:0}
+.legend{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.23rem;margin:.5rem 0;font-size:.84em;color:var(--muted)}
+.legend i,.marker{display:inline-block;margin-right:.32rem;width:.68em;height:.68em;border-radius:.17em;background:var(--c,var(--teal))}
+.row{position:relative;display:grid;grid-template-columns:minmax(120px,1.06fr) minmax(56px,1.28fr) auto;gap:.65rem;align-items:center;min-height:2.05rem;padding:.19rem 0}
+.label{font-size:.94em;font-weight:650;overflow-wrap:anywhere}.values{font-size:.90em;text-align:right;min-width:7.7ch;white-space:nowrap;font-weight:680;font-variant-numeric:tabular-nums}.values.double{min-width:13ch}
+.track{display:flex;background:#e6e6dc;border-radius:4px;overflow:hidden;min-width:0;height:.5rem}
+.tracks{display:grid;gap:3px}.tracks .track{height:.38rem}
+.fill{height:100%;background:var(--c,var(--teal));width:var(--span);flex:none}
+.slide{display:flex;transform:scaleX(var(--replay));transform-origin:left center;width:100%;height:100%}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.empty{padding:15px;color:var(--ink)}
+@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title value" "bars bars";gap:.21rem .6rem;min-height:2.30rem;padding:.28rem 0}.label{grid-area:title}.values{grid-area:value}.barbox{grid-area:bars}.track,.tracks .track{height:.34rem}}
+@media(prefers-reduced-motion:reduce){.slide{transform:none}}
+</style>
+<body>
+<main id="graph" data-replay-state="idle" data-replay-progress="0" aria-labelledby="title">
+<header><h1 id="title">Menemen verileri</h1><p id="intro"></p><ul id="legend" class="legend" hidden></ul></header>
+<ul id="rows" aria-label="Grafik değerleri"></ul><p class="note" id="note" hidden></p>
+<noscript><p class="empty">Grafiği göstermek için JavaScript gerekir. Değerler StoryMap’in ilgili bölümündeki yazıda da bulunur.</p></noscript>
+</main>
+<script id="data" type="application/json">{"views":{"nufus":{"title":"Nüfus ve toplanma kapasitesi","intro":"Nüfus 34.735; ana senaryoda toplam kapasite 8.560 kişi.","rows":[{"label":"30 Ağustos","values":[19083,8084],"bars":[[19083,"teal"],[8084,"clay"]],"max":34735,"read":["Nüfus","Kapasite"],"modes":null,"split":true,"unit":"kişi"},{"label":"İstiklal","values":[15652,476],"bars":[[15652,"teal"],[476,"clay"]],"max":34735,"read":["Nüfus","Kapasite"],"modes":null,"split":true,"unit":"kişi"}],"legend":[["Nüfus","teal"],["Kapasite","clay"]],"note":"Kişi başına 2,5 m² hesabıyla nüfusun %24,6’sına yer var: 30 Ağustos %42,4; İstiklal %3,0."},"kapasite":{"title":"10 toplanma alanının kapasitesi","intro":"Kişi başına 2,5 m² net alana göre tahmini kapasite.","rows":[{"label":"30 Ağustos 08","values":[2616],"bars":[[2616,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 03","values":[2051],"bars":[[2051,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 05","values":[1192],"bars":[[1192,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 04","values":[570],"bars":[[570,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 09","values":[544],"bars":[[544,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"İstiklal 02","values":[476],"bars":[[476,"clay"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 07","values":[432],"bars":[[432,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 02","values":[326],"bars":[[326,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 06","values":[317],"bars":[[317,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"30 Ağustos 01","values":[36],"bars":[[36,"teal"]],"max":2700,"read":null,"modes":null,"split":false,"unit":"kişi"}],"legend":null,"note":"30 Ağustos 08 ve 03, toplam 8.560 kişilik kapasitenin %54,5’ini oluşturuyor."},"senaryo":{"title":"İki kapasite senaryosu","intro":"Aynı net yüzeyde kişi başına 2,5 m² ve 1 m² hesabı.","rows":[{"label":"30 Ağustos","values":[8084,20215],"bars":[[8084,"teal"],[20215,"clay"]],"max":21500,"read":["2,5 m²","1 m²"],"modes":null,"split":true,"unit":"kişi"},{"label":"İstiklal","values":[476,1190],"bars":[[476,"teal"],[1190,"clay"]],"max":21500,"read":["2,5 m²","1 m²"],"modes":null,"split":true,"unit":"kişi"}],"legend":[["2,5 m²/kişi","teal"],["1 m²/kişi","clay"]],"note":"1 m² senaryosunda 21.405 toplam kapasiteye karşılık, mahalleler arası geçiş yoksa kendi mahallesinde 20.273 kişi yer bulabilir."},"erisim":{"title":"Yürüyüş süresi ve bildirilen engeller","intro":"96 kişiden 65’i yürürken engelle karşılaştığını söyledi.","rows":[{"label":"1–5 dakika","values":[5,9],"bars":[[5,"clay"],[9,"green"]],"max":35,"read":["Engel bildiren","Bildirmeyen"],"modes":null,"split":false,"unit":""},{"label":"5–10 dakika","values":[23,10],"bars":[[23,"clay"],[10,"green"]],"max":35,"read":["Engel bildiren","Bildirmeyen"],"modes":null,"split":false,"unit":""},{"label":"10–15 dakika","values":[16,4],"bars":[[16,"clay"],[4,"green"]],"max":35,"read":["Engel bildiren","Bildirmeyen"],"modes":null,"split":false,"unit":""},{"label":"15 dakika ve üzeri","values":[21,8],"bars":[[21,"clay"],[8,"green"]],"max":35,"read":["Engel bildiren","Bildirmeyen"],"modes":null,"split":false,"unit":""}],"legend":[["Engel bildiren","clay"],["Bildirmeyen","green"]],"note":"Süreler katılımcı beyanıdır; GPS ile ölçülmüş yürüyüş süresi değildir."},"ihtiyac":{"title":"Afet sonrası ilk ihtiyaç","intro":"96 katılımcı, kişi başına tek yanıt.","rows":[{"label":"İlk yardım","values":[64],"bars":[[64,"teal"]],"max":70,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"İletişim","values":[14],"bars":[[14,"clay"]],"max":70,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"Çadır alanı","values":[13],"bars":[[13,"green"]],"max":70,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"Tuvalet","values":[4],"bars":[[4,"gold"]],"max":70,"read":null,"modes":null,"split":false,"unit":"kişi"},{"label":"Aydınlatma","values":[1],"bars":[[1,"violet"]],"max":70,"read":null,"modes":null,"split":false,"unit":"kişi"}],"legend":null,"note":"İlk yardım %66,7 · İletişim %14,6 · Çadır alanı %13,5 · Tuvalet %4,2 · Aydınlatma %1,0. Bunlar saha donatı kayıtları değildir."},"saha":{"title":"Tabela varlığı ve fark edilmesi","intro":"İki ayrı veri kaynağı: saha envanteri ve katılımcı yanıtı.","rows":[{"label":"Tabelası bulunan alanlar","values":[100],"bars":[[100,"teal"]],"max":100,"read":["10/10 alan"],"modes":["pct"],"split":false,"unit":""},{"label":"Tabela gördüğünü söyleyenler","values":[51.041666666666664],"bars":[[51.041666666666664,"clay"]],"max":100,"read":["49/96 katılımcı"],"modes":["pct"],"split":false,"unit":""},{"label":"Alanları yeterli bulanlar","values":[15.625],"bars":[[15.625,"green"]],"max":100,"read":["15/96 katılımcı"],"modes":["pct"],"split":false,"unit":""}],"legend":null,"note":"10/10 alan, 49/96 katılımcı tabelayı gördüğünü söyledi. 15/96 katılımcı alanları yeterli buldu."},"saglik":{"title":"Sağlık kuruluşlarına kuş uçuşu uzaklık","intro":"Kaynak: Proje toplanma alanı ve sağlık kuruluşu nokta katmanları (Haversine).","rows":[{"label":"30 Ağustos 01","values":[465,555],"bars":[[465,"teal"],[555,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 02","values":[356,332],"bars":[[356,"teal"],[332,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 03","values":[347,232],"bars":[[347,"teal"],[232,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 04","values":[371,62],"bars":[[371,"teal"],[62,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 05","values":[327,187],"bars":[[327,"teal"],[187,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 06","values":[560,244],"bars":[[560,"teal"],[244,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 07","values":[607,488],"bars":[[607,"teal"],[488,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 08","values":[182,490],"bars":[[182,"teal"],[490,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"30 Ağustos 09","values":[421,59],"bars":[[421,"teal"],[59,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"},{"label":"İstiklal 02","values":[634,1194],"bars":[[634,"teal"],[1194,"clay"]],"max":1250,"read":["En yakın ASM","Poliklinik"],"modes":null,"split":true,"unit":"m"}],"legend":[["En yakın ASM","teal"],["Ulukent Semt Polikliniği","clay"]],"note":"Dokuz saha noktası ve 30 Ağustos 09 için yayımlanan okul konumu kullanıldı. Kuş uçuşu uzaklık yürüyüş rotasını veya afet anındaki hizmet durumunu göstermez."}}}</script>
+<script id="app">
+"use strict";
+// The I/O observer clips this target through ancestor frames, including a cross-origin
+// StoryMap host. A non-entry threshold event is NOT an exit: only fully leaving rearms.
+function replayGate(options) {
+  const {paint, request, cancel, now, state=()=>{}, duration = 950, enterRatio = .12}=options;
+  let engaged=false, reduced=!!options.reduced, animation=null, generation=0;
+  function halt(){generation++;if(animation!==null)cancel(animation);animation=null;}
+  function start(){
+    halt();state("counting");paint(0);const startAt=now();const tag=generation;
+    function step(t){
+      if(tag!==generation)return;
+      const pct=Math.min(1,Math.max(0,(t-startAt)/duration));
+      paint(1-(1-pct)*(1-pct)*(1-pct));
+      animation=pct<1?request(step):null;if(pct===1)state("complete");
+    }
+    animation=request(step);
+  }
+  state(reduced?"complete":"idle");paint(reduced?1:0);
+  return {
+    update(isIntersecting,ratio){
+      if(!isIntersecting){
+        engaged=false;halt();state(reduced?"complete":"idle");paint(reduced?1:0);
+      } else if(!engaged&&ratio>=enterRatio){
+        engaged=true;if(reduced){state("complete");paint(1);}else start();
+      }
+    },
+    setReduced(value){
+      const next=!!value;
+      if(next===reduced)return;
+      reduced=next;halt();state(engaged||reduced?"complete":"idle");paint(engaged||reduced?1:0);
+    },
+    showFinal(){halt();state("complete");paint(1);}
+  };
+}
+if(typeof document!=="undefined"){
+  const d=JSON.parse(document.getElementById("data").textContent);
+  const colors={teal:"#226471",clay:"#a44632",green:"#3b7161",gold:"#936317",violet:"#614969"};
+  const params=new URLSearchParams(location.search);
+  const key=(params.get("view")||params.get("tab")||"nufus").trim().toLocaleLowerCase('tr-TR');
+  const aliases={"nüfus":"nufus",yuruyus:"erisim","yürüyüş":"erisim",ihtiyac:"ihtiyac","ilk-ihtiyac":"ihtiyac",anket:"ihtiyac","sağlık":"saglik"};
+  const viewKey=Object.hasOwn(aliases,key)?aliases[key]:key;
+  const page=Object.hasOwn(d.views,viewKey)?d.views[viewKey]:d.views.nufus;
+  const integer=new Intl.NumberFormat("tr-TR");
+  const decimal=new Intl.NumberFormat("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const $=s=>document.getElementById(s);
+  const target=$("graph");
+  $("title").textContent=page.title;
+  document.title="Menemen · "+page.title;
+  $("intro").textContent=page.intro;
+  $("note").textContent=page.note||"";
+  $("note").hidden=!page.note;
+  const make=(tag,cls,txt)=>{
+    const e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(txt!==undefined)e.textContent=txt;
+    return e;
+  };
+  function format(n,mode){
+    return mode==="pct"?"%"+decimal.format(n):mode==="dec"?decimal.format(n):integer.format(Math.round(n));
+  }
+  const counters=[];
+  $("legend").hidden=!page.legend;
+  for(const [name,color] of page.legend||[]){
+    const li=make("li"),dot=make("i");
+    dot.style.setProperty("--c",colors[color]);dot.setAttribute("aria-hidden","true");
+    li.append(dot,document.createTextNode(name));$("legend").append(li);
+  }
+  for(const item of page.rows){
+    const row=make("li","row");
+    const label=make("span","label",item.label);
+    const values=make("span",item.values.length>1?"values double":"values");
+    values.setAttribute("aria-hidden","true");
+    const spoken=item.values.map((x,i)=>[(item.read||[])[i],format(x,(item.modes||[])[i])].filter(Boolean).join(" ")).join(", ")+(item.unit?" "+item.unit:"");
+    const full=make("span","sr",": "+spoken);
+    for(const [i,val] of item.values.entries()){
+      if(i)values.append(document.createTextNode(" / "));
+      const cell=make("span",null,format(val,(item.modes||[])[i]));
+      cell.dataset.count=String(val);cell.dataset.current=String(val);
+      counters.push({cell,val,mode:(item.modes||[])[i],last:cell.textContent});
+      values.append(cell);
+    }
+    if(item.unit) values.append(document.createTextNode(" "+item.unit));
+    const barbox=make("span","barbox"+(item.split?" tracks":""));
+    barbox.setAttribute("aria-hidden","true");
+    const groups=item.split?item.bars.map(x=>[x]):[item.bars];
+    for(const group of groups){
+      const track=make("span","track"), slide=make("span","slide");
+      for(const [val,clr] of group){
+        const bar=make("span","fill");
+        bar.style.setProperty("--span",Math.min(100,100*val/item.max)+"%");
+        bar.style.setProperty("--c",colors[clr]);slide.append(bar);
+      }
+      track.append(slide);barbox.append(track);
+    }
+    row.append(label,full,barbox,values);$("rows").append(row);
+  }
+  const paint=k=>{
+    target.style.setProperty("--replay",k);
+    target.dataset.replayProgress=k.toFixed(3);
+    for(const n of counters){
+      const text=format(n.val*k,n.mode);
+      n.cell.dataset.current=String(n.mode==="pct"||n.mode==="dec"?Math.round(n.val*k*10)/10:Math.round(n.val*k));
+      if(n.last!==text){n.cell.textContent=text;n.last=text;}
+    }
+  };
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const gate=replayGate({paint,request:requestAnimationFrame,cancel:cancelAnimationFrame,now:()=>performance.now(),state:s=>{target.dataset.replayState=s;},reduced:motion.matches});
+  if("IntersectionObserver"in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const e of entries)gate.update(e.isIntersecting,e.intersectionRatio);
+    },{threshold:[0,.12]});
+    observer.observe(target);
+  }else gate.showFinal();
+  if(motion.addEventListener)motion.addEventListener("change",e=>gate.setReduced(e.matches));
+  else if(motion.addListener)motion.addListener(e=>gate.setReduced(e.matches));
+  addEventListener("beforeprint",()=>gate.showFinal());
+}
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c7700c6bf0245a',t:'MTc5NzY5NDExMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c7700c6bf0245a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
