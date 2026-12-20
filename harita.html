@@ -107,7 +107,25 @@ const style={version:8,sources:{terrain:{type:'raster-dem',tiles:['localdem://{z
 {id:'capacity',type:'circle',source:'points',paint:{'circle-radius':['interpolate',['linear'],['get','kapasite_25'],0,12,100,15,500,22,1500,32,5000,42],'circle-color':'#287d76','circle-opacity':.33,'circle-stroke-color':'#126057','circle-stroke-width':1.2,'circle-pitch-alignment':'map'}}
 ]};
 const map=new maplibregl.Map({container:'map',style,center:[27.052,38.554],zoom:14.7,pitch:48,bearing:-15,maxPitch:75,minZoom:12,maxZoom:17.5,maxBounds:[[27.016,38.529],[27.086,38.582]],attributionControl:true,cooperativeGestures:true});
-map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.ScaleControl({maxWidth:115,unit:'metric'}),'bottom-right');
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');class KilometreScaleControl extends maplibregl.ScaleControl {
+  onAdd(map) {
+    const control = super.onAdd(map);
+    this._formatKilometres = () => {
+      const match = control.textContent.trim().match(/^([\d.]+)\s*(km|m)$/);
+      if (!match) return;
+      const km = Number(match[1]) / (match[2] === 'm' ? 1000 : 1);
+      control.textContent = new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 6, useGrouping: false}).format(km) + ' km';
+    };
+    map.on('move', this._formatKilometres);
+    this._formatKilometres();
+    return control;
+  }
+  onRemove(map) {
+    map.off('move', this._formatKilometres);
+    super.onRemove(map);
+  }
+}
+map.addControl(new KilometreScaleControl({maxWidth:115,unit:'metric'}),'bottom-right');
 let currentPopup=null;let three=true,mode='capacity';document.body.classList.add('capacity');const b=[[27.037,38.5464],[27.0682,38.565]];
 const tr=v=>Number(v).toLocaleString('tr-TR');
 const classes=['0–3','>3–5','>5–8','>8–12','>12'];const colors=['#3c9146','#9cc84f','#f8d64b','#e99137','#c74331'];
